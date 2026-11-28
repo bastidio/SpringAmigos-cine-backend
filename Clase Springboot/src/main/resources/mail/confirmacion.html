@@ -34,6 +34,19 @@
 
                     {{kiosco}}
 
+                    <!-- QR de la compra (uno solo para entradas y productos) -->
+                    <tr>
+                        <td align="center" style="padding:0 32px;">
+                            <img src="cid:qr" alt="Código QR de la orden #{{numeroOrden}}" width="160" height="160" style="display:block;border:0;border-radius:8px;background-color:#ffffff;">
+                            <p style="margin:16px 0 0;max-width:360px;font-size:13px;line-height:1.5;color:#a89cb0;">Escaneá este código en las terminales del cine para retirar tus entradas y productos.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:24px 32px;">
+                            <div style="height:1px;background-color:#b8913f;opacity:0.4;font-size:0;line-height:0;">&nbsp;</div>
+                        </td>
+                    </tr>
+
                     <!-- Totales -->
                     <tr>
                         <td style="padding:0 32px 32px;">
@@ -51,7 +64,6 @@
                         </td>
                     </tr>
                 </table>
-                <p style="margin:24px 0 0;font-size:12px;color:#a89cb0;">Presentá el QR de cada entrada al ingresar a la sala.</p>
             </td>
         </tr>
     </table>

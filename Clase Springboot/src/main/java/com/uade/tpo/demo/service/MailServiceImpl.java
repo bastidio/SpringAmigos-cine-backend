@@ -34,7 +34,6 @@ import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -93,11 +92,8 @@ public class MailServiceImpl implements MailService {
                 .thenComparing(e -> e.getAsiento().getNumero()));
         List<ItemOrden> items = itemOrdenRepository.findByOrdenId(orden.getId());
 
-        // cid -> imagen PNG de cada QR (se adjuntan despues del texto, como pide MimeMessageHelper).
-        Map<String, byte[]> qrs = new LinkedHashMap<>();
-        for (Entrada entrada : entradas) {
-            qrs.put("qr" + entrada.getId(), generarQr("LUMIERE-ENTRADA-" + entrada.getId()));
-        }
+        // Un solo QR por compra: en las terminales del cine se retiran las entradas y los productos de la orden.
+        byte[] qr = generarQr("LUMIERE-ORDEN-" + orden.getId());
 
         MimeMessage mensaje = mailSender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(mensaje, true, "UTF-8");
@@ -107,9 +103,7 @@ public class MailServiceImpl implements MailService {
         helper.setText(armarHtml(orden, entradas, items), true);
 
         helper.addInline("logo", new ClassPathResource("mail/lumiere-logotipo.png"), "image/png");
-        for (Map.Entry<String, byte[]> qr : qrs.entrySet()) {
-            helper.addInline(qr.getKey(), new ByteArrayResource(qr.getValue()), "image/png");
-        }
+        helper.addInline("qr", new ByteArrayResource(qr), "image/png");
 
         mailSender.send(mensaje);
         log.info("Mail de confirmación de la orden {} enviado a {}.", orden.getId(), orden.getUsuario().getEmail());
@@ -177,7 +171,6 @@ public class MailServiceImpl implements MailService {
             String butaca = String.valueOf((char) (64 + entrada.getAsiento().getFila())) + entrada.getAsiento().getNumero();
             lista.append(completar(plantilla, Map.of(
                     "butaca", butaca,
-                    "numeroEntrada", entrada.getId(),
                     "precio", moneda(entrada.getPrecio()))));
         }
 

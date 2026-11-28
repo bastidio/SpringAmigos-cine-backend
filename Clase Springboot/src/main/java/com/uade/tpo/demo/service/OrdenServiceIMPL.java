@@ -147,6 +147,7 @@ public class OrdenServiceIMPL implements OrdenService {
                 entrada.getAsiento().getFila(),
                 entrada.getAsiento().getNumero(),
                 entrada.getPrecio(),
-                entrada.getFuncion().getPelicula().getDuracion());
+                entrada.getFuncion().getPelicula().getDuracion(),
+                entrada.getOrden().getId());
     }
 }

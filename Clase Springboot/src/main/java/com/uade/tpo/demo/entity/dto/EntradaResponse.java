@@ -18,4 +18,6 @@ public class EntradaResponse {
     private Integer numero;
     private BigDecimal precio;
     private Integer duracion;
+    // Para agrupar en Mis entradas las que se compraron juntas.
+    private Long ordenId;
 }
